@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setarain — Pembagi Kelompok Adil &amp; Setara Gender</title>
+  <meta name="description" content="Setarain — Aplikasi web pembagi kelompok kelas & organisasi yang adil gender, dilengkapi Mode Anti-Isolasi, Peran Anti-Stereotip, dan Fairness Score Real-Time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var param = new URLSearchParams(window.location.search).get('theme');
+        var saved = localStorage.getItem('setarain_theme');
+        var theme = (param === 'dark' || param === 'light') ? param : saved;
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. MOLTEN INK 3-ZONE TOP NAVBAR
+       ====================================================================== -->
+  <header class="mit-nav">
+    <a href="#top" class="mit-nav-left" aria-label="Setarain Beranda">
+      <svg class="mit-dots-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="6" cy="6" r="2.4"></circle>
+        <circle cx="18" cy="6" r="2.4"></circle>
+        <circle cx="12" cy="12" r="2.6"></circle>
+        <circle cx="6" cy="18" r="2.4"></circle>
+        <circle cx="18" cy="18" r="2.4"></circle>
+      </svg>
+      <span class="mit-brand-mini">Setarain</span>
+    </a>
+
+    <!-- Signature Molten Ink Wireframe Globe/Oval -->
+    <svg class="mit-globe" viewBox="0 0 48 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <ellipse cx="24" cy="13" rx="22" ry="11"></ellipse>
+      <line x1="3" y1="9" x2="45" y2="9"></line>
+      <line x1="2" y1="13" x2="46" y2="13"></line>
+      <line x1="3" y1="17" x2="45" y2="17"></line>
+    </svg>
+
+    <div class="mit-nav-right">
+      <button type="button" class="mit-pill mit-theme-pill" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="Ganti ke mode gelap" title="Ganti Tema Acid Yellow / Obsidian Dark">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+        <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+        <span id="themeLabelText">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. FULL-VIEWPORT MOLTEN INK HERO
+       ====================================================================== -->
+  <section id="top" class="mit-hero">
+    <canvas id="heroInkCanvas" class="mit-inkc" aria-hidden="true"></canvas>
+
+    <div class="mit-hero-inner">
+      <div class="mit-hero-copy">
+        <h1 class="mit-lockup">
+          <span class="mit-name">Setara</span><span class="mit-script">in</span>
+        </h1>
+        <p class="mit-tag">
+          PEMBAGI KELOMPOK ADIL GENDER · ANTI-ISOLASI MINORITAS · PERAN ANTI-STEREOTIP · XI PPLG 1 SMK TELKOM PURWOKERTO
+        </p>
+        <div class="mit-hero-actions">
+          <a href="#studio" class="mit-cta-solid">
+            Buka Studio Pembagian ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating Retro-Transparent Fairness Console (Live Synced!) -->
+      <div class="mit-console-wrap">
+        <a href="#studio" class="mit-console" title="Klik untuk langsung masuk Studio Pembagian">
+          <div class="console-bezel">
+            <div class="console-screen">
+              <div class="console-screen-kicker">LIVE FAIRNESS ENGINE</div>
+              <div class="console-screen-score" id="heroLiveScore">95</div>
+              <div class="console-screen-sub" id="heroLiveSub">0 TERISOLASI · 3P : 3L</div>
+            </div>
+          </div>
+          <div class="console-controls" aria-hidden="true">
+            <div class="console-dpad"></div>
+            <div class="console-ab">
+              <span class="console-btn-dot">P</span>
+              <span class="console-btn-dot is-l">L</span>
+            </div>
+          </div>
+          <div class="console-meta-bar">
+            <span>GENDER EQUALITY</span>
+            <span class="mono">XI PPLG 1</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <a href="#showcase" class="mit-cue" aria-label="Scroll ke bawah">
+      <span class="mit-cue-line"></span>
+      <span class="mit-cue-drop"></span>
+      <span class="mit-cue-txt">Scroll</span>
+    </a>
+  </section>
+
+  <!-- ======================================================================
+       3. ELECTRIC COBALT LIQUID SHOWCASE BAND + CURVED WAVE
+       ====================================================================== -->
+  <section id="showcase" class="mit-reel-band">
+    <div class="mit-reel-card">
+      <div class="mit-reel-cap">
+        <small>GENDER EQUALITY 2026</small>
+        <b>Bias yang meleleh.</b>
+      </div>
+      <div class="mit-reel-stats">
+        <span class="mit-reel-pill">★ Mode Anti-Isolasi Minoritas</span>
+        <span class="mit-reel-pill">⇄ Rotasi Ketua 50:50 L/P</span>
+        <span class="mit-reel-pill">✓ 100% Lokal &amp; Offline-Ready</span>
+      </div>
+    </div>
+  </section>
+
+  <svg class="mit-wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,45 Q720,-20 1440,45 L1440,80 L0,80 Z" fill="var(--bg-canvas)"></path>
+  </svg>
+
+  <!-- ======================================================================
+       4. EDITORIAL MANIFESTO (MOLTEN INK SIGNATURE INDENTED BLOCK)
+       ====================================================================== -->
+  <section id="manifesto" class="mit-about">
+    <div class="mit-kicker">01 · KENAPA SETARAIN</div>
+    <p class="mit-manifesto">
+      <span class="mit-manifesto-indent">SETARAIN ADALAH ALAT PEMBAGI</span>
+      KELOMPOK KELAS YANG ADIL GENDER.
+      TANPA ISOLASI MINORITAS, TANPA
+      STEREOTIP PERAN KETUA &amp; TEKNIS.
+    </p>
+  </section>
+
+  <!-- ======================================================================
+       5. LIVE INTERACTIVE STUDIO PEMBAGIAN (FULL SETARAIN ENGINE)
+       ====================================================================== -->
+  <main id="studio" class="studio-shell">
+    <div class="studio-topbar">
+      <div class="studio-heading-group">
+        <div class="mit-kicker" style="margin-bottom: 2px;">02 · INTERACTIVE WORKSPACE</div>
+        <h2 class="studio-section-title">Studio Pembagian Adil</h2>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Tab ruang kerja Setarain">
+        <button class="nav-tab active" data-view="studio" type="button">
+          Studio Pembagian
+        </button>
+        <button class="nav-tab" data-view="history" type="button">
+          Riwayat &amp; Rotasi
+          <span class="nav-badge" id="historyCountBadge">1</span>
+        </button>
+        <button class="nav-tab" data-view="about" type="button">
+          Algoritma &amp; Tim
+        </button>
+      </nav>
+    </div>
+
+    <!-- VIEW 1: STUDIO PEMBAGIAN -->
+    <section id="view-studio" class="view-section active">
+      <div class="studio-grid">
+        <!-- LEFT PANEL -->
+        <aside class="control-stack">
+          <!-- 1. Preset Kelas -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">01 · Preset Demo / Kelas</h3>
+            </div>
+            <div class="card-body">
+              <div class="preset-grid" id="presetGrid"></div>
+            </div>
+          </div>
+
+          <!-- 2. Pengaturan Kesetaraan -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">02 · Pengaturan Kesetaraan</h3>
+            </div>
+            <div class="card-body">
+              <div class="field-group">
+                <div class="field-row">
+                  <label class="field-label">Mode Pembagian</label>
+                  <div class="segmented">
+                    <button type="button" class="seg-btn active" data-splitmode="groups">Jumlah Kelompok</button>
+                    <button type="button" class="seg-btn" data-splitmode="size">Orang / Kelompok</button>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="splitNumberInput">
+                    <span id="splitNumberLabel">Jumlah Kelompok</span>
+                    <span class="mono" id="splitSummaryPill">6 kelompok · ~6 siswa</span>
+                  </label>
+                  <div class="stepper-wrap">
+                    <div class="stepper">
+                      <button type="button" id="decSplitBtn" aria-label="Kurangi">−</button>
+                      <input type="number" id="splitNumberInput" min="2" max="20" value="6" />
+                      <button type="button" id="incSplitBtn" aria-label="Tambah">+</button>
+                    </div>
+                    <span class="stepper-hint" id="splitHint">Otomatis disesuaikan agar merata</span>
+                  </div>
+                </div>
+
+                <div class="toggle-list">
+                  <label class="toggle-item">
+                    <div class="toggle-info">
+                      <span class="toggle-title">
+                        Mode Anti-Isolasi Gender
+                        <span class="tag-star">Utama</span>
+                      </span>
+                      <span class="toggle-desc">Cegah 1 siswa minoritas sendirian di kelompok (dipasangkan minimal ber-2 bila memungkinkan).</span>
+                    </div>
+                    <span class="switch">
+                      <input type="checkbox" id="toggleAntiIsolation" checked />
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+
+                  <label class="toggle-item">
+                    <div class="toggle-info">
+                      <span class="toggle-title">
+                        Peran Anti-Stereotip
+                        <span class="tag-star">Adil</span>
+                      </span>
+                      <span class="toggle-desc">Seimbangkan rasio Ketua L/P &amp; peran teknis tanpa terjebak stereotip gender.</span>
+                    </div>
+                    <span class="switch">
+                      <input type="checkbox" id="toggleRoles" checked />
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+
+                  <div class="field-row" id="roleTemplateRow">
+                    <label class="field-label" for="roleTemplateSelect">Template Peran Kelompok</label>
+                    <select id="roleTemplateSelect" class="select-input">
+                      <option value="pplg">Proyek IT / PPLG (Ketua, Coder, UI/UX)</option>
+                      <option value="umum">Tugas Sekolah (Ketua, Presenter, Riset)</option>
+                      <option value="event">Kepanitiaan / OSIS (Koordinator, Teknis)</option>
+                    </select>
+                  </div>
+
+                  <label class="toggle-item">
+                    <div class="toggle-info">
+                      <span class="toggle-title">Ratakan Level Kemampuan</span>
+                      <span class="toggle-desc">Distribusikan siswa Mahir, Menengah, &amp; Dasar agar tidak menumpuk di satu tim.</span>
+                    </div>
+                    <span class="switch">
+                      <input type="checkbox" id="toggleSkill" checked />
+                      <span class="slider"></span>
+                    </span>
+                  </label>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                  <button type="button" class="btn btn-primary btn-lg btn-full" id="generateBtn">
+                    Bagi Kelompok Secara Setara
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-full" id="compareBtn">
+                    Bandingkan vs Pengacak Biasa
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Daftar Siswa -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">03 · Daftar Siswa Kelas</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="openBulkModalBtn">
+                Paste Absen
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="roster-stats-bar" id="rosterStatsBar" style="margin-bottom: 12px;"></div>
+
+              <form class="quick-add-form" id="quickAddForm">
+                <input type="text" class="text-input" id="newStudentName" placeholder="Tambah nama siswa..." required />
+                <button type="button" class="gender-pick-btn is-p" id="newStudentGenderBtn" title="Klik untuk ganti gender P/L">P</button>
+                <select id="newStudentSkill" class="select-input" style="width: 82px; padding: 8px 6px;" title="Level kemampuan">
+                  <option value="3">Mahir</option>
+                  <option value="2" selected>Sedang</option>
+                  <option value="1">Dasar</option>
+                </select>
+                <button type="submit" class="btn btn-primary" style="padding: 8px 13px;" title="Tambah siswa">+</button>
+              </form>
+
+              <div class="roster-toolbar">
+                <input type="search" class="roster-search" id="rosterSearch" placeholder="Cari siswa... (klik P/L atau skill untuk edit cepat)" />
+              </div>
+
+              <div class="roster-list" id="rosterList"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT STAGE: FAIRNESS ANALYTICS & GROUP CARDS -->
+        <div class="results-stack">
+          <section class="fairness-hero" aria-label="Ringkasan Skor Kesetaraan">
+            <div class="fairness-top">
+              <div class="score-gauge">
+                <svg viewBox="0 0 126 126">
+                  <circle class="gauge-track" cx="63" cy="63" r="52"></circle>
+                  <circle class="gauge-fill" id="gaugeFill" cx="63" cy="63" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-num mono" id="scoreNumber">0</span>
+                  <span class="gauge-label">Fairness</span>
+                </div>
+              </div>
+
+              <div class="fairness-summary">
+                <div class="fairness-headline-row">
+                  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <h3 style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink-primary);" id="activeClassTitle">
+                      Hasil Pembagian — XI PPLG 1
+                    </h3>
+                    <span class="grade-badge excellent" id="gradeBadge">Sangat Adil</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="toggleBreakdownBtn">
+                    Lihat Rumus Skor ▾
+                  </button>
+                </div>
+
+                <div class="kpi-grid">
+                  <div class="kpi-tile">
+                    <span class="kpi-label">Komposisi Kelas</span>
+                    <span class="kpi-value tabular" id="kpiComposition">22 L · 14 P</span>
+                    <span class="kpi-sub" id="kpiTotalGroups">6 kelompok aktif</span>
+                  </div>
+                  <div class="kpi-tile">
+                    <span class="kpi-label">Siswa Terisolasi</span>
+                    <span class="kpi-value ok mono" id="kpiIsolated">0</span>
+                    <span class="kpi-sub" id="kpiIsolatedSub">Bebas minoritas tunggal</span>
+                  </div>
+                  <div class="kpi-tile">
+                    <span class="kpi-label">Rasio Ketua (P : L)</span>
+                    <span class="kpi-value mono" id="kpiLeaders">3 : 3</span>
+                    <span class="kpi-sub" id="kpiTechSub">Teknis: 3 P · 3 L</span>
+                  </div>
+                  <div class="kpi-tile">
+                    <span class="kpi-label">Sebaran Skill</span>
+                    <span class="kpi-value mono" id="kpiSkill">±0.1</span>
+                    <span class="kpi-sub" id="kpiSkillSub">Merata antar tim</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="breakdown-drawer hidden" id="breakdownDrawer">
+              <div class="bd-item">
+                <div class="bd-head"><span>Keseimbangan Gender</span><span class="mono" id="bdGenderTxt">35/35</span></div>
+                <div class="bd-bar"><div class="bd-bar-fill" id="bdGenderBar" style="width: 100%"></div></div>
+              </div>
+              <div class="bd-item">
+                <div class="bd-head"><span>Anti-Isolasi Minoritas</span><span class="mono" id="bdIsoTxt">25/25</span></div>
+                <div class="bd-bar"><div class="bd-bar-fill" id="bdIsoBar" style="width: 100%"></div></div>
+              </div>
+              <div class="bd-item">
+                <div class="bd-head"><span>Kesetaraan Ketua &amp; Peran</span><span class="mono" id="bdLeadTxt">25/25</span></div>
+                <div class="bd-bar"><div class="bd-bar-fill" id="bdLeadBar" style="width: 100%"></div></div>
+              </div>
+              <div class="bd-item">
+                <div class="bd-head"><span>Pemerataan Skill</span><span class="mono" id="bdSkillTxt">15/15</span></div>
+                <div class="bd-bar"><div class="bd-bar-fill" id="bdSkillBar" style="width: 100%"></div></div>
+              </div>
+            </div>
+
+            <div class="insights-strip" id="insightsStrip"></div>
+          </section>
+
+          <!-- Side-by-Side Comparison Showcase -->
+          <section class="compare-card hidden" id="compareCard" aria-label="Perbandingan Setarain vs Acak Biasa">
+            <div class="compare-header">
+              <h3 class="compare-title">Bukti Nyata: Setarain vs Pengacak Biasa</h3>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="rerollNaiveBtn">Coba Acak Biasa Lagi</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="closeCompareBtn">Tutup ✕</button>
+              </div>
+            </div>
+            <div class="compare-grid" id="compareGrid"></div>
+          </section>
+
+          <!-- Action Toolbar -->
+          <div class="action-bar">
+            <div class="action-bar-left">
+              <button type="button" class="btn btn-secondary btn-sm" id="swapModeBtn">
+                <span id="swapModeLabel">⇄ Mode Tukar Anggota</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="saveHistoryBtn">
+                Simpan ke Riwayat
+              </button>
+            </div>
+            <div class="action-bar-right">
+              <button type="button" class="btn btn-dark btn-sm" id="copyWaBtn">
+                Salin Format WA
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">
+                Export CSV
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="printBtn">
+                Cetak / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Swap Mode Instruction Banner -->
+          <div class="swap-banner hidden" id="swapBanner">
+            <span id="swapBannerText">Mode Tukar Aktif: Klik 2 siswa dari kelompok berbeda untuk menukar posisi — Skor Keadilan dihitung ulang otomatis!</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="cancelSwapBtn">Selesai Tukar</button>
+          </div>
+
+          <!-- Groups Grid -->
+          <div class="groups-grid" id="groupsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: RIWAYAT & ROTASI KEPEMIMPINAN -->
+    <section id="view-history" class="view-section">
+      <div class="history-layout">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Akumulasi Kepemimpinan Kelas</h3>
+          </div>
+          <div class="card-body">
+            <p style="margin: 0 0 16px; font-size: 13px; color: var(--ink-secondary);">
+              Setarain mencatat riwayat ketua tiap sesi agar kesempatan memimpin berotasi secara adil antara siswi dan siswa sepanjang semester.
+            </p>
+            <div class="leader-bar-wrap" id="historyLeaderStats"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h3 style="margin: 0; font-size: 18px; font-weight: 800; color: var(--ink-primary);">Riwayat Sesi Tersimpan</h3>
+              <p style="margin: 2px 0 0; font-size: 12.5px; color: var(--ink-muted);">Tersimpan di browser (localStorage) — dipakai untuk rotasi ketua sesi berikutnya.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="clearHistoryBtn">Reset Riwayat</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ALGORITMA & TIM -->
+    <section id="view-about" class="view-section">
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Deteksi Rasio &amp; Anti-Isolasi</h3>
+          <p>Menganalisis proporsi L/P kelas. Jika gender minoritas berisiko sendirian (1 orang di antara mayoritas), sistem otomatis memasangkannya minimal ber-2.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Pemerataan Level Skill</h3>
+          <p>Mendistribusikan siswa Mahir, Menengah, dan Dasar secara berjenjang sehingga tidak ada kelompok yang tertinggal atau terlalu dominan.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Peran Anti-Stereotip</h3>
+          <p>Menyeimbangkan jumlah Ketua Laki-laki &amp; Perempuan serta peran Teknis/Coder dan Desain secara adil, sekaligus membaca riwayat kepemimpinan.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Skor Keadilan Transparan</h3>
+          <p>Menampilkan Fairness Score (0–100) secara live—termasuk saat guru menukar anggota manual—dan perbandingan langsung dengan pengacak biasa.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Tim Pengembang — XI PPLG 1 · SMK Telkom Purwokerto</h3>
+          <span class="tag-star">Vibe Coding 2026</span>
+        </div>
+        <div class="card-body">
+          <div class="team-grid">
+            <div class="team-member-card">
+              <div class="avatar p">KA</div>
+              <div>
+                <div style="font-weight: 800; font-size: 14px; color: var(--ink-primary);">Khalila Adzani</div>
+                <div style="font-size: 12px; color: var(--ink-muted);">XI PPLG 1 · Absen 16</div>
+              </div>
+            </div>
+            <div class="team-member-card">
+              <div class="avatar l">MG</div>
+              <div>
+                <div style="font-weight: 800; font-size: 14px; color: var(--ink-primary);">Muhammad Ghani Aqila</div>
+                <div style="font-size: 12px; color: var(--ink-muted);">XI PPLG 1 · Absen 22</div>
+              </div>
+            </div>
+            <div class="team-member-card">
+              <div class="avatar l">RA</div>
+              <div>
+                <div style="font-weight: 800; font-size: 14px; color: var(--ink-primary);">Rafif Arga Pratama</div>
+                <div style="font-size: 12px; color: var(--ink-muted);">XI PPLG 1 · Absen 28</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       6. MOLTEN INK OBSIDIAN DARK FOOTER (.mit-foot)
+       ====================================================================== -->
+  <footer class="mit-foot">
+    <canvas id="footInkCanvas" class="mit-inkc" aria-hidden="true"></canvas>
+
+    <div class="mit-foot-center">
+      <div class="mit-sign">
+        <b>SETARAIN</b>
+      </div>
+      <span class="mit-foot-badge">GENDER EQUALITY</span>
+    </div>
+
+    <div class="mit-foot-row">
+      <div>
+        <a href="#studio" class="mit-foot-link">XI PPLG 1 · KHALILA (16) · GHANI (22) · RAFIF (28)</a>
+      </div>
+      <div>ANTI-ISOLASI · ANTI-STEREOTIP · FAIRNESS SCORE</div>
+      <div>© 2026 SETARAIN · SMK TELKOM PURWOKERTO</div>
+    </div>
+  </footer>
+
+  <!-- Bulk Import Modal -->
+  <div class="modal-backdrop hidden" id="bulkModal" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="bulkModalTitle">Paste Daftar Absen / WhatsApp</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeBulkModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0; font-size: 13px; color: var(--ink-secondary);">
+          Tempel daftar siswa (1 baris per siswa). Format fleksibel: <code>Nama, P/L, Mahir/Sedang/Dasar</code> atau cukup daftar nama saja.
+        </p>
+        <textarea class="modal-textarea" id="bulkTextarea" placeholder="Contoh:&#10;1. Khalila Adzani, P, Mahir&#10;2. Muhammad Ghani Aqila, L, Mahir&#10;3. Rafif Arga Pratama, L, Sedang&#10;4. Aisyah Putri (P)"></textarea>
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--ink-muted);">
+          <span id="bulkPreviewCount">0 siswa terdeteksi</span>
+          <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input type="checkbox" id="bulkReplaceCheck" checked />
+            Ganti daftar saat ini
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="cancelBulkBtn">Batal</button>
+        <button type="button" class="btn btn-primary" id="applyBulkBtn">Terapkan Daftar Siswa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Berhasil disalin!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script defer src="js/molten-ink.js"></script>
+  <script defer src="js/presets.js"></script>
+  <script defer src="js/algorithm.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
